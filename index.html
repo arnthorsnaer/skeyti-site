@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeyti</title>
+<meta name="description" content="Skeyti: email you can get on top of. Merge conversations, rename them and be done with it. Your mail stays in Gmail.">
+<link rel="icon" href="favicon-192.png">
+<style>
+  :root { color-scheme: light; --bg1:#e6ecfc; --bg2:#fbfbfa; --text:#0f1a3a; --muted:#53607f; --accent:#1d4ed8; --pill:#ffffff; --line:#cdd7f3; }
+  * { box-sizing:border-box; }
+  html { min-height:100%; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:radial-gradient(120% 90% at 50% 0%, var(--bg1) 0%, var(--bg2) 62%); color:var(--text); font:18px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  .lang { position:absolute; top:1.1rem; right:1.25rem; display:flex; gap:.25rem; }
+  .lang button { background:none; border:0; color:var(--muted); font:inherit; font-size:.85rem; padding:.3rem .55rem; border-radius:8px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { color:var(--text); font-weight:600; }
+  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 1.5rem 2rem; }
+  .mark { width:clamp(112px, 24vw, 168px); height:auto; filter:drop-shadow(0 18px 28px color-mix(in srgb, var(--accent) 35%, transparent)); }
+  h1 { margin:1.4rem 0 0; font-size:clamp(3rem, 11vw, 5.5rem); line-height:1; font-weight:800; letter-spacing:-.045em; }
+  .tag { margin:1.1rem 0 0; font-size:clamp(1.25rem, 3.6vw, 1.7rem); font-weight:600; letter-spacing:-.015em; color:var(--accent); }
+  .about { margin:1rem 0 0; max-width:30rem; color:var(--muted); }
+  .status { margin-top:2rem; border:1px solid var(--line); background:var(--pill); border-radius:99px; padding:.25rem .95rem; font-size:.85rem; color:var(--muted); }
+  footer { text-align:center; padding:1.5rem; font-size:.82rem; color:var(--muted); }
+  [lang-only] { display:none; }
+  html[lang="en"] [lang-only="en"], html[lang="is"] [lang-only="is"] { display:revert; }
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="is" aria-pressed="false">IS</button>
+</div>
+<main>
+  
+    <img class="mark" src="mark-light.svg" alt="" width="168" height="168">
+  
+  <h1>Skeyti</h1>
+  <p class="tag" lang-only="en">Email you can get on top of.</p>
+  <p class="tag" lang-only="is">Póstur sem þú nærð tökum á.</p>
+  <p class="about" lang-only="en">See the forest for the trees. Merge conversations, rename them and be done with it.</p>
+  <p class="about" lang-only="is">Sjáðu skóginn fyrir trjánum. Sameinaðu samtöl, endurnefndu þau og kláraðu málið.</p>
+  <span class="status" lang-only="en">Private beta</span>
+  <span class="status" lang-only="is">Lokuð prófun</span>
+</main>
+<footer>
+  <span lang-only="en">© 2026 Skeyti. Your mail stays in Gmail. Gmail is a trademark of Google.</span>
+  <span lang-only="is">© 2026 Skeyti. Pósturinn þinn er áfram í Gmail. Gmail er vörumerki Google.</span>
+</footer>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll("[data-lang]");
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+      try { localStorage.setItem("skeyti-site-lang", lang); } catch (e) {}
+    }
+    var saved = null; try { saved = localStorage.getItem("skeyti-site-lang"); } catch (e) {}
+    setLang(saved || ((navigator.language || "en").toLowerCase().indexOf("is") === 0 ? "is" : "en"));
+    buttons.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+  })();
+</script>
+</body>
+</html>
