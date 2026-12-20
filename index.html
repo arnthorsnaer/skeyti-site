@@ -34,7 +34,9 @@
   h1 { margin:1.4rem 0 0; font-size:clamp(3rem, 11vw, 5.5rem); line-height:1; font-weight:800; letter-spacing:-.045em; }
   .tag { margin:1.1rem 0 0; font-size:clamp(1.25rem, 3.6vw, 1.7rem); font-weight:600; letter-spacing:-.015em; color:var(--accent); }
   .about { margin:1rem 0 0; max-width:30rem; color:var(--muted); }
-  .status { margin-top:2rem; border:1px solid var(--line); background:var(--pill); border-radius:99px; padding:.25rem .95rem; font-size:.85rem; color:var(--muted); }
+.cta { display:inline-flex; align-items:center; gap:.5rem; margin-top:2rem; padding:.75rem 1.4rem; border-radius:14px; background:var(--accent); color:#fff; text-decoration:none; font-weight:650; font-size:1rem; box-shadow:0 12px 24px color-mix(in srgb, var(--accent) 30%, transparent); transition:transform .15s; }
+  .cta:hover { transform:translateY(-2px); }
+  .status { margin-top:1.4rem; border:1px solid var(--line); background:var(--pill); border-radius:99px; padding:.25rem .95rem; font-size:.85rem; color:var(--muted); }
   footer { text-align:center; padding:1.5rem; font-size:.82rem; color:var(--muted); }
   [lang-only] { display:none; }
   html[lang="en"] [lang-only="en"], html[lang="is"] [lang-only="is"] { display:revert; }
@@ -54,6 +56,7 @@
   <p class="tag" lang-only="is">Póstur sem þú nærð tökum á.</p>
   <p class="about" lang-only="en">See the forest for the trees. Merge conversations, rename them and be done with it.</p>
   <p class="about" lang-only="is">Sjáðu skóginn fyrir trjánum. Sameinaðu samtöl, endurnefndu þau og kláraðu málið.</p>
+  <a class="cta" href="https://app.skeyti.io/"><span lang-only="en">Open the web app</span><span lang-only="is">Opna vefinn</span><span aria-hidden="true">→</span></a>
   <span class="status" lang-only="en">Private beta</span>
   <span class="status" lang-only="is">Lokuð prófun</span>
 </main>
