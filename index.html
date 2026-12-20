@@ -56,7 +56,7 @@
   <p class="tag" lang-only="is">Póstur sem þú nærð tökum á.</p>
   <p class="about" lang-only="en">See the forest for the trees. Merge conversations, rename them and be done with it.</p>
   <p class="about" lang-only="is">Sjáðu skóginn fyrir trjánum. Sameinaðu samtöl, endurnefndu þau og kláraðu málið.</p>
-  <a class="cta" href="https://app.skeyti.io/"><span lang-only="en">Open the web app</span><span lang-only="is">Opna vefinn</span><span aria-hidden="true">→</span></a>
+  <a class="cta" data-carry href="https://app.skeyti.io/"><span lang-only="en">Open the web app</span><span lang-only="is">Opna vefinn</span><span aria-hidden="true">→</span></a>
   <span class="status" lang-only="en">Private beta</span>
   <span class="status" lang-only="is">Lokuð prófun</span>
 </main>
@@ -71,9 +71,11 @@
       document.documentElement.lang = lang;
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
       try { localStorage.setItem("skeyti-site-lang", lang); } catch (e) {}
+      document.querySelectorAll("[data-carry]").forEach(function (a) { a.href = a.href.split("?")[0] + "?lang=" + lang; });
     }
     var saved = null; try { saved = localStorage.getItem("skeyti-site-lang"); } catch (e) {}
-    setLang(saved || "is");
+    var asked = new URLSearchParams(location.search).get("lang");
+    setLang(asked === "en" || asked === "is" ? asked : saved || "is");
     buttons.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
   })();
 </script>
